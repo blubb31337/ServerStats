@@ -1,12 +1,22 @@
 # ServerStats – Texte (MiniMessage: https://docs.papermc.io/adventure/minimessage/format/)
 # Platzhalter stehen in <spitzen Klammern>, z. B. <name>, <mined>.
+# Farben (gleich wie der Serverguide /hilfe):
+#   Linie #4A5560 · Titel #F2C46D (fett) · anklickbare Themen/Knöpfe #5FD7E0 [unterstrichen]
+#   anklickbare Befehle #7FE0A0 · Text #E8EDF2 · gedimmt #94A3B1 · Zahlen #FFFFFF
+# Nicht ändern: messages-version. Ist sie in deiner Datei kleiner, wird die Datei beim Start
+# als messages-v<alt>.yml.bak gesichert und durch die neue Version ersetzt.
+messages-version: 2
 
 command:
   description: "Spielerstatistiken und Ranglisten"
 
 common:
-  none: "<dark_gray>–</dark_gray>"
-  click-hint: "<gray>Klicken zum Öffnen"
+  none: "<color:#94A3B1>–</color>"
+  click-hint: "<color:#94A3B1>Klicken: öffnen"
+  rank-1: "<color:#F2C46D><b>1.</b></color>"
+  rank-2: "<color:#E8EDF2><b>2.</b></color>"
+  rank-3: "<color:#E0A27A><b>3.</b></color>"
+  rank: "<color:#94A3B1><rank>.</color>"
 
 unit:
   days: "T"
@@ -26,69 +36,113 @@ category:
   tode: "Tode"
   spielzeit: "Spielzeit"
 
+# Kurze Zeile alle 30 Minuten (grau, Zahlen weiß, Block farbig; anklickbar)
 announce:
-  line: "<gray>▪ Abgebaut <white><mined></white> · Platziert <white><placed></white> (meist <aqua><block></aqua>) · Strecke <white><distance></white>"
-  line-no-top: "<gray>▪ Abgebaut <white><mined></white> · Platziert <white><placed></white> · Strecke <white><distance></white>"
-  toggled-on: "<gray>Statistik-Ansage im Chat ist jetzt <green>an</green>."
-  toggled-off: "<gray>Statistik-Ansage im Chat ist jetzt <red>aus</red>."
+  line: "<click:run_command:'/stats'><hover:show_text:'<color:#E8EDF2>Klicken: deine ganze Statistik</color><newline><color:#94A3B1>/stats ansage schaltet diese Zeile aus'><color:#94A3B1>▪ Abgebaut <white><mined></white> · Platziert <white><placed></white> (meist <color:#5FD7E0><block></color>) · Strecke <white><distance></white></color></hover></click>"
+  line-no-top: "<click:run_command:'/stats'><hover:show_text:'<color:#E8EDF2>Klicken: deine ganze Statistik</color><newline><color:#94A3B1>/stats ansage schaltet diese Zeile aus'><color:#94A3B1>▪ Abgebaut <white><mined></white> · Platziert <white><placed></white> · Strecke <white><distance></white></color></hover></click>"
+  toggled-on: "<color:#E8EDF2>Stats-Zeile im Chat ist jetzt <color:#7FE0A0><b>an</b></color>."
+  toggled-off: "<color:#E8EDF2>Stats-Zeile im Chat ist jetzt <color:#FF8A8A><b>aus</b></color>."
 
+# /stats und /stats <spieler>
 overview:
-  header: "<dark_gray>━━ <gray>Statistik von <aqua><name></aqua> <dark_gray>━━"
-  blocks: "<gray>Blöcke: abgebaut <white><mined></white> · platziert <white><placed></white>"
-  top-blocks: "<gray>Meist abgebaut: <aqua><top_mined></aqua> · meist platziert: <aqua><top_placed></aqua>"
-  distance: "<hover:show_text:'<gray>Zu Fuß: <white><walk></white><newline><gray>Wasser: <white><swim></white><newline><gray>Elytra: <white><elytra></white><newline><gray>Boot: <white><boat></white><newline><gray>Reittier: <white><mount></white><newline><gray>Sonstige: <white><other></white>'><gray>Strecke: <white><distance></white> <dark_gray>(davon Elytra <white><elytra></white>)</dark_gray> <dark_gray>[?]</dark_gray></hover>"
-  kills: "<gray>Mobs: <white><mobs></white> <dark_gray>(davon Tiere <white><animals></white>)</dark_gray> · Spieler-Kills: <white><kills></white> · Tode: <white><deaths></white>"
-  playtime: "<gray>Spielzeit: <white><playtime></white>"
+  header: "<newline><color:#4A5560>━━━</color> <color:#F2C46D><b>✦ Statistik: <name> ✦</b></color> <color:#4A5560>━━━━━━━━</color>"
+  mined: "  <color:#94A3B1>▸</color> <color:#E8EDF2>Abgebaut</color> <white><mined></white> <color:#94A3B1>· meist</color> <color:#E8EDF2><top_mined></color>"
+  placed: "  <color:#94A3B1>▸</color> <color:#E8EDF2>Platziert</color> <white><placed></white> <color:#94A3B1>· meist</color> <color:#E8EDF2><top_placed></color>"
+  distance: "<hover:show_text:'<color:#F2C46D><b>Strecke nach Art</b></color><newline><color:#94A3B1>Zu Fuß</color> <white><walk></white><newline><color:#94A3B1>Wasser</color> <white><swim></white><newline><color:#94A3B1>Elytra</color> <white><elytra></white><newline><color:#94A3B1>Boot</color> <white><boat></white><newline><color:#94A3B1>Reittier</color> <white><mount></white><newline><color:#94A3B1>Sonstige</color> <white><other></white>'>  <color:#94A3B1>▸</color> <color:#E8EDF2>Strecke</color> <white><distance></white> <color:#94A3B1>· davon Elytra</color> <white><elytra></white> <color:#94A3B1>[?]</color></hover>"
+  mobs: "  <color:#94A3B1>▸</color> <color:#E8EDF2>Mobs</color> <white><mobs></white> <color:#94A3B1>· davon Tiere</color> <white><animals></white>"
+  pvp: "  <color:#94A3B1>▸</color> <color:#E8EDF2>Spieler-Kills</color> <white><kills></white> <color:#94A3B1>·</color> <color:#E8EDF2>Tode</color> <white><deaths></white>"
+  playtime: "  <color:#94A3B1>▸</color> <color:#E8EDF2>Spielzeit</color> <white><playtime></white>"
+  footer: "<color:#5FD7E0><click:run_command:'/stats top'><hover:show_text:'<color:#E8EDF2>Klicken: Platz 1 jeder Kategorie'>[<u>Ranglisten</u>]</hover></click> <click:run_command:'/stats blöcke'><hover:show_text:'<color:#E8EDF2>Klicken: deine Top 10 Blöcke'>[<u>Meine Blöcke</u>]</hover></click> <click:run_command:'/stats hilfe'><hover:show_text:'<color:#E8EDF2>Klicken: alle Befehle'>[<u>Hilfe</u>]</hover></click>"
 
+# /stats blöcke [platziert]
 blocks:
-  header-mined: "<dark_gray>━━ <gray>Deine Top 10 – abgebaut <dark_gray>━━"
-  header-placed: "<dark_gray>━━ <gray>Deine Top 10 – platziert <dark_gray>━━"
-  entry: "<gray><rank>. <aqua><block></aqua> <dark_gray>–</dark_gray> <white><count></white>"
-  empty: "<gray>Noch keine Blöcke."
+  header-mined: "<newline><color:#4A5560>━━━</color> <color:#F2C46D><b>✦ Top 10 abgebaut ✦</b></color> <color:#4A5560>━━━━━━━━</color>"
+  header-placed: "<newline><color:#4A5560>━━━</color> <color:#F2C46D><b>✦ Top 10 platziert ✦</b></color> <color:#4A5560>━━━━━━━━</color>"
+  entry: "  <rank> <color:#E8EDF2><block></color> <color:#94A3B1>–</color> <white><count></white>"
+  empty: "  <color:#94A3B1>Noch keine Blöcke."
+  footer-mined: "<color:#5FD7E0><click:run_command:'/stats'><hover:show_text:'<color:#E8EDF2>Klicken: deine Übersicht'>[« <u>Übersicht</u>]</hover></click> <click:run_command:'/stats blöcke platziert'><hover:show_text:'<color:#E8EDF2>Klicken: deine Top 10 platzierten Blöcke'>[<u>Weiter: platziert</u> »]</hover></click>"
+  footer-placed: "<color:#5FD7E0><click:run_command:'/stats'><hover:show_text:'<color:#E8EDF2>Klicken: deine Übersicht'>[« <u>Übersicht</u>]</hover></click> <click:run_command:'/stats blöcke'><hover:show_text:'<color:#E8EDF2>Klicken: deine Top 10 abgebauten Blöcke'>[<u>Weiter: abgebaut</u> »]</hover></click>"
 
+# /stats top [kategorie] [seite]
 top:
-  header: "<dark_gray>━━ <gray>Ranglisten <dark_gray>(Kategorie anklicken) ━━"
-  entry: "<link><gray>» <white><category></white>: <aqua><name></aqua> <dark_gray>–</dark_gray> <white><value></white></link>"
-  entry-empty: "<link><gray>» <white><category></white>: <dark_gray>noch niemand</dark_gray></link>"
-  totals: "<gray>Alle zusammen (<white><players></white> Spieler): <white><mined></white> Blöcke abgebaut · <white><placed></white> platziert · <white><distance></white> · <white><mobs></white> Mobs · <white><playtime></white> Spielzeit"
-  page-header: "<dark_gray>━━ <gray>Top <white><category></white> <dark_gray>· Seite <page>/<pages> ━━"
-  page-entry: "<gray><rank>. <aqua><name></aqua> <dark_gray>–</dark_gray> <white><value></white>"
-  page-empty: "<gray>Noch keine Einträge."
-  nav: "<prev> <dark_gray>|</dark_gray> <next>"
-  nav-prev: "<link><aqua>« zurück</aqua></link>"
-  nav-prev-disabled: "<dark_gray>« zurück"
-  nav-next: "<link><aqua>weiter »</aqua></link>"
-  nav-next-disabled: "<dark_gray>weiter »"
-  own-rank: "<gray>Dein Platz: <white><rank></white> <dark_gray>(<value>)"
-  own-hidden: "<gray>Du bist aus den Ranglisten ausgeblendet."
-  own-none: "<gray>Für dich liegen noch keine Daten vor."
-  unknown-category: "<red>Unbekannte Kategorie <white><input></white>. Verfügbar: <gray><categories>"
+  header: "<newline><color:#4A5560>━━━</color> <color:#F2C46D><b>✦ Ranglisten ✦</b></color> <color:#4A5560>━━━━━━━━</color>"
+  subheader: "<color:#94A3B1>Kategorie anklicken oder /stats top \\<kategorie> tippen"
+  entry: "  <color:#5FD7E0><link>[<u><category></u>]</link></color> <color:#94A3B1>–</color> <color:#E8EDF2><name></color> <white><value></white>"
+  entry-empty: "  <color:#5FD7E0><link>[<u><category></u>]</link></color> <color:#94A3B1>– noch niemand"
+  totals: "<color:#94A3B1>Alle <white><players></white> Spieler: <white><mined></white> abgebaut · <white><placed></white> platziert · <white><distance></white><newline>· <white><mobs></white> Mobs · <white><playtime></white> Spielzeit"
+  footer: "<color:#5FD7E0><click:run_command:'/stats'><hover:show_text:'<color:#E8EDF2>Klicken: deine Übersicht'>[« <u>Übersicht</u>]</hover></click> <click:run_command:'/stats hilfe ranglisten'><hover:show_text:'<color:#E8EDF2>Klicken: Befehle für Ranglisten'>[<u>Hilfe</u>]</hover></click>"
+  page-header: "<newline><color:#4A5560>━━━</color> <color:#F2C46D><b>✦ <category> ✦</b></color> <color:#4A5560>━━━━━━━━</color>"
+  page-entry: "  <rank> <color:#E8EDF2><name></color> <color:#94A3B1>–</color> <white><value></white>"
+  page-entry-self: "  <rank> <color:#F2C46D><b><name></b></color> <color:#94A3B1>–</color> <white><value></white> <color:#94A3B1>(du)"
+  page-empty: "  <color:#94A3B1>Noch keine Einträge."
+  nav: "<color:#94A3B1>Seite <page> von <pages>:</color> <prev> <next>"
+  nav-prev: "<color:#5FD7E0><link>[« <u>zurück</u>]</link></color>"
+  nav-prev-disabled: "<color:#4A5560>[« zurück]"
+  nav-next: "<color:#5FD7E0><link>[<u>weiter</u> »]</link></color>"
+  nav-next-disabled: "<color:#4A5560>[weiter »]"
+  own-rank: "<color:#94A3B1>Dein Platz:</color> <color:#F2C46D><b><rank>.</b></color> <color:#94A3B1>–</color> <white><value></white>"
+  own-hidden: "<color:#94A3B1>Du bist aus den Ranglisten ausgeblendet."
+  own-none: "<color:#94A3B1>Für dich liegen noch keine Daten vor."
+  page-footer: "<color:#5FD7E0><click:run_command:'/stats top'><hover:show_text:'<color:#E8EDF2>Klicken: alle Kategorien'>[« <u>Ranglisten</u>]</hover></click> <click:run_command:'/stats'><hover:show_text:'<color:#E8EDF2>Klicken: deine Übersicht'>[<u>Meine Stats</u>]</hover></click>"
+  unknown-category: "<color:#FF8A8A>Unbekannte Kategorie <white><input></white>.</color> <color:#E8EDF2>Wähle eine:</color><newline>  <categories_1><newline>  <categories_2>"
+
+# /stats hilfe [thema]
+help:
+  header: "<newline><color:#4A5560>━━━</color> <color:#F2C46D><b>✦ Stats-Hilfe ✦</b></color> <color:#4A5560>━━━━━━━━</color>"
+  subheader: "<color:#94A3B1>Thema anklicken oder /stats hilfe \\<thema> tippen"
+  topic-meine: "  <color:#5FD7E0><click:run_command:'/stats hilfe meine'><hover:show_text:'<color:#E8EDF2>Klicken: öffnen<newline><color:#94A3B1>/stats hilfe meine'>[<u>Meine Stats</u>]</hover></click></color> <color:#94A3B1>–</color> <color:#E8EDF2>Übersicht, Blöcke, Chat-Zeile"
+  topic-ranglisten: "  <color:#5FD7E0><click:run_command:'/stats hilfe ranglisten'><hover:show_text:'<color:#E8EDF2>Klicken: öffnen<newline><color:#94A3B1>/stats hilfe ranglisten'>[<u>Ranglisten</u>]</hover></click></color> <color:#94A3B1>–</color> <color:#E8EDF2>Top 10 und Server-Gesamtwerte"
+  topic-admin: "  <color:#5FD7E0><click:run_command:'/stats hilfe admin'><hover:show_text:'<color:#E8EDF2>Klicken: öffnen<newline><color:#94A3B1>/stats hilfe admin'>[<u>Admin</u>]</hover></click></color> <color:#94A3B1>–</color> <color:#E8EDF2>Import, Abgleich, Reload"
+  note: "<color:#94A3B1>Werte werden alle <minutes> Minuten aktualisiert."
+  category-chip: "<color:#5FD7E0><link>[<u><id></u>]</link></color>"
+  category-separator: " "
+  meine:
+    header: "<newline><color:#4A5560>━━━</color> <color:#F2C46D><b>✦ Meine Stats ✦</b></color> <color:#4A5560>━━━━━━━━</color>"
+    overview: "  <color:#94A3B1>▸</color> <color:#7FE0A0><click:run_command:'/stats'><hover:show_text:'<color:#E8EDF2>Klicken: ausführen'>/stats</hover></click></color> <color:#E8EDF2>– deine Übersicht: Blöcke, Strecke, Mobs, Tode, Spielzeit"
+    blocks: "  <color:#94A3B1>▸</color> <color:#7FE0A0><click:run_command:'/stats blöcke'><hover:show_text:'<color:#E8EDF2>Klicken: ausführen'>/stats blöcke</hover></click></color> <color:#E8EDF2>– deine Top 10 abgebauten Blöcke"
+    blocks-placed: "  <color:#94A3B1>▸</color> <color:#7FE0A0><click:run_command:'/stats blöcke platziert'><hover:show_text:'<color:#E8EDF2>Klicken: ausführen'>/stats blöcke platziert</hover></click></color> <color:#E8EDF2>– Top 10 platziert"
+    announce: "  <color:#94A3B1>▸</color> <color:#7FE0A0><click:run_command:'/stats ansage'><hover:show_text:'<color:#E8EDF2>Klicken: ausführen'>/stats ansage</hover></click></color> <color:#E8EDF2>– Stats-Zeile im Chat an/aus"
+    others: "  <color:#94A3B1>▸</color> <color:#7FE0A0><click:suggest_command:'/stats '><hover:show_text:'<color:#E8EDF2>Klicken: in den Chat übernehmen'>/stats \\<spieler></hover></click></color> <color:#E8EDF2>– Stats eines anderen Spielers"
+    footer: "<color:#5FD7E0><click:run_command:'/stats hilfe'><hover:show_text:'<color:#E8EDF2>Klicken: alle Themen'>[« <u>Übersicht</u>]</hover></click> <click:run_command:'/stats hilfe ranglisten'><hover:show_text:'<color:#E8EDF2>Klicken: öffnen'>[<u>Weiter: Ranglisten</u> »]</hover></click>"
+  ranglisten:
+    header: "<newline><color:#4A5560>━━━</color> <color:#F2C46D><b>✦ Ranglisten ✦</b></color> <color:#4A5560>━━━━━━━━</color>"
+    top: "  <color:#94A3B1>▸</color> <color:#7FE0A0><click:run_command:'/stats top'><hover:show_text:'<color:#E8EDF2>Klicken: ausführen'>/stats top</hover></click></color> <color:#E8EDF2>– Platz 1 jeder Kategorie und Server-Gesamtwerte"
+    top-category: "  <color:#94A3B1>▸</color> <color:#7FE0A0><click:suggest_command:'/stats top '><hover:show_text:'<color:#E8EDF2>Klicken: in den Chat übernehmen'>/stats top \\<kategorie></hover></click></color> <color:#E8EDF2>– Top 10 und dein Platz"
+    categories-label: "  <color:#94A3B1>Kategorien:"
+    categories: "  <categories_1><newline>  <categories_2>"
+    footer: "<color:#5FD7E0><click:run_command:'/stats hilfe'><hover:show_text:'<color:#E8EDF2>Klicken: alle Themen'>[« <u>Übersicht</u>]</hover></click> <click:run_command:'/stats hilfe meine'><hover:show_text:'<color:#E8EDF2>Klicken: öffnen'>[<u>Weiter: Meine Stats</u> »]</hover></click>"
+  admin:
+    header: "<newline><color:#4A5560>━━━</color> <color:#F2C46D><b>✦ Admin ✦</b></color> <color:#4A5560>━━━━━━━━</color>"
+    import: "  <color:#94A3B1>▸</color> <color:#7FE0A0><click:suggest_command:'/stats admin import'><hover:show_text:'<color:#E8EDF2>Klicken: in den Chat übernehmen'>/stats admin import</hover></click></color> <color:#E8EDF2>– alle bekannten Spieler einmalig importieren"
+    sync: "  <color:#94A3B1>▸</color> <color:#7FE0A0><click:run_command:'/stats admin sync'><hover:show_text:'<color:#E8EDF2>Klicken: ausführen'>/stats admin sync</hover></click></color> <color:#E8EDF2>– Online-Spieler sofort abgleichen"
+    reload: "  <color:#94A3B1>▸</color> <color:#7FE0A0><click:run_command:'/stats admin reload'><hover:show_text:'<color:#E8EDF2>Klicken: ausführen'>/stats admin reload</hover></click></color> <color:#E8EDF2>– config.yml und messages.yml neu laden"
+    footer: "<color:#5FD7E0><click:run_command:'/stats hilfe'><hover:show_text:'<color:#E8EDF2>Klicken: alle Themen'>[« <u>Übersicht</u>]</hover></click>"
 
 self:
-  no-data: "<gray>Für dich liegen noch keine Daten vor – bitte kurz warten."
+  no-data: "<color:#E8EDF2>Für dich liegen noch keine Daten vor – bitte kurz warten. Alle Befehle:</color> <color:#5FD7E0><click:run_command:'/stats hilfe'>[<u>Hilfe</u>]</click>"
 
 others:
-  unknown: "<red>Spieler <white><name></white> ist unbekannt."
-  not-imported: "<gray>Für <white><name></white> liegen noch keine Daten vor (noch nicht importiert)."
+  unknown: "<color:#FF8A8A>Spieler <white><name></white> ist unbekannt."
+  not-imported: "<color:#E8EDF2>Für <white><name></white> liegen noch keine Daten vor (noch nicht importiert)."
 
 error:
-  players-only: "<red>Dieser Befehl ist nur für Spieler."
-  no-permission: "<red>Dazu fehlt dir die Berechtigung."
-  database: "<red>Statistiken sind gerade nicht verfügbar. Bitte später erneut versuchen."
-  cooldown: "<gray>Bitte warte noch <white><seconds></white> s."
+  players-only: "<color:#FF8A8A>Dieser Befehl ist nur für Spieler."
+  no-permission: "<color:#FF8A8A>Dazu fehlt dir die Berechtigung."
+  database: "<color:#FF8A8A>Statistiken sind gerade nicht verfügbar. Bitte später erneut versuchen."
+  cooldown: "<color:#94A3B1>Bitte warte noch <white><seconds></white> s."
 
 admin:
-  sync: "<gray>Gleiche <white><count></white> Online-Spieler ab."
-  reload-done: "<green>config.yml und messages.yml neu geladen."
-  reload-database: "<yellow>Änderungen im Abschnitt 'database' werden erst nach einem Neustart wirksam."
-  reload-locked: "<red>Während eines Imports ist kein Reload möglich."
-  reload-failed: "<red>Reload fehlgeschlagen: <white><error></white>"
+  sync: "<color:#E8EDF2>Gleiche <white><count></white> Online-Spieler ab."
+  reload-done: "<color:#7FE0A0>config.yml und messages.yml neu geladen."
+  reload-database: "<color:#F2C46D>Änderungen im Abschnitt 'database' werden erst nach einem Neustart wirksam."
+  reload-locked: "<color:#FF8A8A>Während eines Imports ist kein Reload möglich."
+  reload-failed: "<color:#FF8A8A>Reload fehlgeschlagen: <white><error></white>"
 
 import:
-  already-running: "<red>Es läuft bereits ein Import."
-  no-folder: "<red>Kein Stats-Ordner gefunden. Bitte <white>import.stats-folder</white> in der config.yml setzen."
-  folder-missing: "<red>Stats-Ordner <white><folder></white> existiert nicht."
-  started: "<gray>Import gestartet: <white><total></white> Dateien aus <white><folder></white> <dark_gray>(<skipped> übersprungen)"
-  progress: "<gray>Import: <white><percent> %</white> <dark_gray>(<done>/<total>)"
-  summary: "<green>Import fertig: <white><imported></white> importiert · <white><skipped></white> übersprungen · <white><legacy></white> Altformat · <white><errors></white> Fehler · <white><duration></white> s"
-  failed: "<red>Import abgebrochen: <white><error></white>"
+  already-running: "<color:#FF8A8A>Es läuft bereits ein Import."
+  no-folder: "<color:#FF8A8A>Kein Stats-Ordner gefunden. Bitte <white>import.stats-folder</white> in der config.yml setzen."
+  folder-missing: "<color:#FF8A8A>Stats-Ordner <white><folder></white> existiert nicht."
+  started: "<color:#E8EDF2>Import gestartet: <white><total></white> Dateien aus <white><folder></white> <color:#94A3B1>(<skipped> übersprungen)"
+  progress: "<color:#E8EDF2>Import: <white><percent> %</white> <color:#94A3B1>(<done>/<total>)"
+  summary: "<color:#7FE0A0>Import fertig:</color> <color:#E8EDF2><white><imported></white> importiert · <white><skipped></white> übersprungen · <white><legacy></white> Altformat · <white><errors></white> Fehler · <white><duration></white> s"
+  failed: "<color:#FF8A8A>Import abgebrochen: <white><error></white>"

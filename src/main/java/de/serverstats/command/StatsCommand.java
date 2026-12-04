@@ -17,6 +17,7 @@ import de.serverstats.stats.PlayerStats;
 import io.papermc.paper.command.brigadier.CommandSourceStack;
 import io.papermc.paper.command.brigadier.Commands;
 import net.kyori.adventure.text.Component;
+import net.kyori.adventure.text.JoinConfiguration;
 import net.kyori.adventure.text.event.ClickEvent;
 import net.kyori.adventure.text.event.HoverEvent;
 import net.kyori.adventure.text.minimessage.tag.resolver.Placeholder;
@@ -33,7 +34,6 @@ import java.util.Optional;
 import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ConcurrentHashMap;
-import java.util.stream.Collectors;
 
 /** Brigadier-Baum für /stats (Alias /serverstats). Handler laufen im Main-Thread, DB-Zugriffe asynchron. */
 public final class StatsCommand {
@@ -68,6 +68,8 @@ public final class StatsCommand {
                         ServerStatsPlugin.PERM_OTHERS, ServerStatsPlugin.PERM_ADMIN_IMPORT,
                         ServerStatsPlugin.PERM_ADMIN_SYNC, ServerStatsPlugin.PERM_ADMIN_RELOAD))
                 .executes(ctx -> run(() -> overviewSelf(sender(ctx))))
+                .then(helpNode("hilfe"))
+                .then(helpNode("help"))
                 .then(blocksNode("blöcke"))
                 .then(blocksNode("bloecke"))
                 .then(Commands.literal("top")
@@ -103,6 +105,15 @@ public final class StatsCommand {
                         .executes(ctx -> run(() -> overviewOther(sender(ctx),
                                 StringArgumentType.getString(ctx, "spieler")))))
                 .build();
+    }
+
+    private LiteralArgumentBuilder<CommandSourceStack> helpNode(String literal) {
+        return Commands.literal(literal)
+                .executes(ctx -> run(() -> showHelp(sender(ctx), null)))
+                .then(Commands.argument("thema", StringArgumentType.word())
+                        .suggests(this::suggestHelpTopics)
+                        .executes(ctx -> run(() -> showHelp(sender(ctx),
+                                StringArgumentType.getString(ctx, "thema")))));
     }
 
     private LiteralArgumentBuilder<CommandSourceStack> blocksNode(String literal) {
@@ -176,11 +187,11 @@ public final class StatsCommand {
         PlayerStats.Totals t = row.totals();
         var f = m.format();
         msg(sender, "overview.header", Placeholder.unparsed("name", row.name()));
-        msg(sender, "overview.blocks",
+        msg(sender, "overview.mined",
                 Placeholder.unparsed("mined", f.count(t.blocksMined())),
-                Placeholder.unparsed("placed", f.count(t.blocksPlaced())));
-        msg(sender, "overview.top-blocks",
-                Placeholder.component("top_mined", m.blockName(t.topMinedKey(), mode)),
+                Placeholder.component("top_mined", m.blockName(t.topMinedKey(), mode)));
+        msg(sender, "overview.placed",
+                Placeholder.unparsed("placed", f.count(t.blocksPlaced())),
                 Placeholder.component("top_placed", m.blockName(t.topPlacedKey(), mode)));
         msg(sender, "overview.distance",
                 Placeholder.unparsed("distance", f.km(t.distanceCm())),
@@ -190,12 +201,128 @@ public final class StatsCommand {
                 Placeholder.unparsed("boat", f.km(t.distBoatCm())),
                 Placeholder.unparsed("mount", f.km(t.distMountCm())),
                 Placeholder.unparsed("other", f.km(t.distOtherCm())));
-        msg(sender, "overview.kills",
+        msg(sender, "overview.mobs",
                 Placeholder.unparsed("mobs", f.count(t.mobKills())),
-                Placeholder.unparsed("animals", f.count(t.animalKills())),
+                Placeholder.unparsed("animals", f.count(t.animalKills())));
+        msg(sender, "overview.pvp",
                 Placeholder.unparsed("kills", f.count(t.playerKills())),
                 Placeholder.unparsed("deaths", f.count(t.deaths())));
         msg(sender, "overview.playtime", Placeholder.unparsed("playtime", f.playTime(t.playTimeTicks())));
+        if (sender instanceof Player) {
+            msg(sender, "overview.footer");
+        }
+    }
+
+    // ---------- Hilfe ----------
+
+    private static final List<String> HELP_TOPICS = List.of("meine", "ranglisten", "admin");
+
+    private static boolean isAdmin(CommandSender sender) {
+        return hasAny(sender, ServerStatsPlugin.PERM_ADMIN_IMPORT, ServerStatsPlugin.PERM_ADMIN_SYNC,
+                ServerStatsPlugin.PERM_ADMIN_RELOAD);
+    }
+
+    /** /stats hilfe [thema]: ohne (oder mit unbekanntem) Thema die Themenübersicht. */
+    private void showHelp(CommandSender sender, String topic) {
+        String key = topic == null ? "" : topic.toLowerCase(java.util.Locale.ROOT);
+        boolean use = sender.hasPermission(ServerStatsPlugin.PERM_USE);
+        boolean top = sender.hasPermission(ServerStatsPlugin.PERM_TOP);
+        switch (key) {
+            case "meine" -> {
+                msg(sender, "help.meine.header");
+                if (use) {
+                    msg(sender, "help.meine.overview");
+                    msg(sender, "help.meine.blocks");
+                    msg(sender, "help.meine.blocks-placed");
+                    msg(sender, "help.meine.announce");
+                }
+                if (sender.hasPermission(ServerStatsPlugin.PERM_OTHERS)) {
+                    msg(sender, "help.meine.others");
+                }
+                msg(sender, "help.meine.footer");
+                return;
+            }
+            case "ranglisten" -> {
+                msg(sender, "help.ranglisten.header");
+                if (top) {
+                    msg(sender, "help.ranglisten.top");
+                    msg(sender, "help.ranglisten.top-category");
+                    msg(sender, "help.ranglisten.categories-label");
+                    msg(sender, "help.ranglisten.categories", categoryChips());
+                }
+                msg(sender, "help.ranglisten.footer");
+                return;
+            }
+            case "admin" -> {
+                if (isAdmin(sender)) {
+                    msg(sender, "help.admin.header");
+                    if (sender.hasPermission(ServerStatsPlugin.PERM_ADMIN_IMPORT)) {
+                        msg(sender, "help.admin.import");
+                    }
+                    if (sender.hasPermission(ServerStatsPlugin.PERM_ADMIN_SYNC)) {
+                        msg(sender, "help.admin.sync");
+                    }
+                    if (sender.hasPermission(ServerStatsPlugin.PERM_ADMIN_RELOAD)) {
+                        msg(sender, "help.admin.reload");
+                    }
+                    msg(sender, "help.admin.footer");
+                    return;
+                }
+            }
+            default -> {
+            }
+        }
+        msg(sender, "help.header");
+        msg(sender, "help.subheader");
+        if (use) {
+            msg(sender, "help.topic-meine");
+        }
+        if (top) {
+            msg(sender, "help.topic-ranglisten");
+        }
+        if (isAdmin(sender)) {
+            msg(sender, "help.topic-admin");
+        }
+        msg(sender, "help.note",
+                Placeholder.unparsed("minutes", Integer.toString(plugin.config().sync().intervalMinutes())));
+    }
+
+    private CompletableFuture<Suggestions> suggestHelpTopics(CommandContext<CommandSourceStack> ctx,
+                                                            SuggestionsBuilder builder) {
+        String remaining = builder.getRemainingLowerCase();
+        for (String topic : HELP_TOPICS) {
+            if (topic.startsWith(remaining) && (!topic.equals("admin") || isAdmin(ctx.getSource().getSender()))) {
+                builder.suggest(topic);
+            }
+        }
+        return builder.buildFuture();
+    }
+
+    /** Kategorien als zwei anklickbare Zeilen: {@code <categories_1>}, {@code <categories_2>}. */
+    private TagResolver categoryChips() {
+        Category[] all = Category.values();
+        int half = (all.length + 1) / 2;
+        return TagResolver.resolver(
+                Placeholder.component("categories_1", chips(all, 0, half)),
+                Placeholder.component("categories_2", chips(all, half, all.length)));
+    }
+
+    private Component chips(Category[] all, int from, int to) {
+        Messages m = plugin.messages();
+        List<Component> parts = new ArrayList<>();
+        for (int i = from; i < to; i++) {
+            parts.add(m.get("help.category-chip", link("/stats top " + all[i].id()),
+                    Placeholder.unparsed("id", all[i].id())));
+        }
+        return Component.join(JoinConfiguration.separator(m.get("help.category-separator")), parts);
+    }
+
+    private Component rank(long rank) {
+        Messages m = plugin.messages();
+        if (rank >= 1 && rank <= 3) {
+            return m.get("common.rank-" + rank);
+        }
+        return m.get("common.rank", Placeholder.unparsed("rank", m.format().count(rank)));
     }
 
     // ---------- Blöcke ----------
@@ -225,15 +352,15 @@ public final class StatsCommand {
             msg(sender, placed ? "blocks.header-placed" : "blocks.header-mined");
             if (entries.get().isEmpty()) {
                 msg(sender, "blocks.empty");
-                return;
             }
             int rank = 1;
             for (StatsRepository.BlockEntry entry : entries.get()) {
                 msg(sender, "blocks.entry",
-                        Placeholder.unparsed("rank", Integer.toString(rank++)),
+                        Placeholder.component("rank", rank(rank++)),
                         Placeholder.component("block", m.blockName(entry.key(), plugin.config().blockNames())),
                         Placeholder.unparsed("count", m.format().count(entry.count())));
             }
+            msg(sender, placed ? "blocks.footer-placed" : "blocks.footer-mined");
         });
     }
 
@@ -254,6 +381,7 @@ public final class StatsCommand {
         handle(sender, future, overview -> {
             Messages m = plugin.messages();
             msg(sender, "top.header");
+            msg(sender, "top.subheader");
             for (Category category : Category.values()) {
                 TagResolver link = link("/stats top " + category.id());
                 TagResolver name = Placeholder.unparsed("category", m.raw("category." + category.id()));
@@ -275,15 +403,15 @@ public final class StatsCommand {
                     Placeholder.unparsed("distance", f.km(totals.distanceCm())),
                     Placeholder.unparsed("mobs", f.compact(totals.mobKills())),
                     Placeholder.unparsed("playtime", f.playTime(totals.playTimeTicks())));
+            if (sender instanceof Player) {
+                msg(sender, "top.footer");
+            }
         });
     }
-
     private void topPage(CommandSender sender, String input, int requestedPage) {
         Optional<Category> parsed = Category.byId(input);
         if (parsed.isEmpty()) {
-            String all = java.util.Arrays.stream(Category.values()).map(Category::id).collect(Collectors.joining(", "));
-            msg(sender, "top.unknown-category", Placeholder.unparsed("input", input),
-                    Placeholder.unparsed("categories", all));
+            msg(sender, "top.unknown-category", Placeholder.unparsed("input", input), categoryChips());
             return;
         }
         if (sender instanceof Player player && onCooldown(player)) {
@@ -330,10 +458,12 @@ public final class StatsCommand {
             if (list.isEmpty()) {
                 msg(sender, "top.page-empty");
             }
+            String ownName = sender instanceof Player player ? player.getName() : null;
             int rank = (page - 1) * PAGE_SIZE + 1;
             for (StatsRepository.RankEntry entry : list) {
-                msg(sender, "top.page-entry",
-                        Placeholder.unparsed("rank", Integer.toString(rank++)),
+                boolean self = entry.name().equalsIgnoreCase(ownName);
+                msg(sender, self ? "top.page-entry-self" : "top.page-entry",
+                        Placeholder.component("rank", rank(rank++)),
                         Placeholder.unparsed("name", entry.name()),
                         Placeholder.unparsed("value", formatValue(category, entry.value())));
             }
@@ -341,7 +471,9 @@ public final class StatsCommand {
                 String base = "/stats top " + category.id() + " ";
                 Component prev = page > 1 ? m.get("top.nav-prev", link(base + (page - 1))) : m.get("top.nav-prev-disabled");
                 Component next = page < pages ? m.get("top.nav-next", link(base + (page + 1))) : m.get("top.nav-next-disabled");
-                msg(sender, "top.nav", Placeholder.component("prev", prev), Placeholder.component("next", next));
+                msg(sender, "top.nav", Placeholder.component("prev", prev), Placeholder.component("next", next),
+                        Placeholder.unparsed("page", Integer.toString(page)),
+                        Placeholder.unparsed("pages", Integer.toString(pages)));
             }
             switch (ownRank.state()) {
                 case RANKED -> msg(sender, "top.own-rank",
@@ -353,6 +485,9 @@ public final class StatsCommand {
                         msg(sender, "top.own-none");
                     }
                 }
+            }
+            if (own != null) {
+                msg(sender, "top.page-footer");
             }
         });
     }

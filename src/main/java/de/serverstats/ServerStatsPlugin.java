@@ -25,6 +25,8 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.StandardCopyOption;
 import java.time.Duration;
 import java.util.List;
 import java.util.logging.Level;
@@ -140,17 +142,37 @@ public final class ServerStatsPlugin extends JavaPlugin {
         if (!configPath.exists()) {
             saveResource("config.yml", false);
         }
-        if (!messagesPath.exists()) {
-            saveResource("messages.yml", false);
-        }
         YamlConfiguration configDefaults = loadResource("config.yml");
         YamlConfiguration messageDefaults = loadResource("messages.yml");
+        if (!messagesPath.exists()) {
+            saveResource("messages.yml", false);
+        } else {
+            upgradeMessages(messagesPath, messageDefaults.getInt("messages-version", 1));
+        }
         YamlConfiguration cfg = new YamlConfiguration();
         cfg.load(configPath);
         cfg.setDefaults(configDefaults);
         YamlConfiguration msg = new YamlConfiguration();
         msg.load(messagesPath);
         return new LoadedFiles(cfg, msg, messageDefaults);
+    }
+
+    /**
+     * Ersetzt eine messages.yml mit älterer {@code messages-version} (fehlend = 1) durch die aktuelle aus dem Jar.
+     * Die alte Datei bleibt als {@code messages-v<alt>.yml.bak} erhalten.
+     */
+    private void upgradeMessages(File messagesPath, int currentVersion) throws IOException, InvalidConfigurationException {
+        YamlConfiguration existing = new YamlConfiguration();
+        existing.load(messagesPath);
+        int version = existing.getInt("messages-version", 1);
+        if (version >= currentVersion) {
+            return;
+        }
+        File backup = new File(getDataFolder(), "messages-v" + version + ".yml.bak");
+        Files.move(messagesPath.toPath(), backup.toPath(), StandardCopyOption.REPLACE_EXISTING);
+        saveResource("messages.yml", false);
+        getLogger().info("messages.yml auf Version " + currentVersion + " aktualisiert (neues Design). "
+                + "Alte Datei gesichert als " + backup.getName() + ".");
     }
 
     private YamlConfiguration loadResource(String name) throws IOException, InvalidConfigurationException {

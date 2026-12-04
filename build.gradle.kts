@@ -4,7 +4,7 @@ plugins {
 }
 
 group = "de.serverstats"
-version = "1.0.0"
+version = "1.0.1"
 
 val paperApiVersion = "26.3.build.273-stable"
 val hikariVersion = "7.1.0"

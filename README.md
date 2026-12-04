@@ -39,6 +39,7 @@ einmal `/stats admin import`.
 
 | Befehl | Permission |
 |---|---|
+| `/stats hilfe [meine\|ranglisten\|admin]` (`help`) – Themen und Befehle zum Anklicken | alle |
 | `/stats`, `/stats blöcke [platziert]`, `/stats ansage` | `serverstats.use` (alle) |
 | `/stats top [kategorie] [seite]` | `serverstats.top` (alle) |
 | `/stats <spieler>` | `serverstats.others` (op) |
@@ -63,10 +64,11 @@ Kategorien: `abgebaut`, `platziert`, `strecke` (`travel`), `elytra`, `mobs`, `ki
 - [ ] Tick-Last mit spark messen (`/spark profiler start --thread "Server thread"`, Join mehrerer Spieler,
       `/stats admin sync`): kein Ausreißer über das Tick-Budget (`sync.tick-budget-ms`).
 - [ ] `/stats admin reload` nach Änderung an `messages.yml` → neue Texte aktiv.
+- [ ] Update von 1.0.0: alte `messages.yml` wird als `messages-v1.yml.bak` gesichert und ersetzt (Log-Meldung).
 
 ## Bekannte Einschränkungen
 
-- Spieler namens `top`, `admin`, `ansage`, `blöcke`/`bloecke` sind per `/stats <name>` nicht erreichbar.
+- Spieler namens `top`, `admin`, `ansage`, `hilfe`, `help`, `blöcke`/`bloecke` sind per `/stats <name>` nicht erreichbar.
 - Werte sind bis zu `sync.interval-minutes` (Std. 5 min) alt.
 - „Platziert“ ist eine Näherung über `minecraft:used` (auch Essen von Karotte/Kartoffel/Beeren zählt mit;
   per `placed.exclude-items` ausschließbar; abgebrochene Platzierungen zählen ebenfalls).
