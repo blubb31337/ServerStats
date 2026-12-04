@@ -42,6 +42,7 @@ class MessagesFileTest {
         YamlConfiguration yaml = load();
         TagResolver placeholders = TagResolver.builder()
                 .tag("link", Tag.styling(style -> { }))
+                .tag("accent", Tag.styling(style -> { }))
                 .resolver(TagResolver.resolver(PLACEHOLDERS, (args, ctx) -> Tag.selfClosingInserting(Component.text("X"))))
                 .build();
         int checked = 0;
@@ -68,9 +69,11 @@ class MessagesFileTest {
     @Test
     void hasMessagesVersionAndCategoryNames() throws Exception {
         YamlConfiguration yaml = load();
-        assertEquals(2, yaml.getInt("messages-version"));
+        assertEquals(3, yaml.getInt("messages-version"));
         for (de.serverstats.stats.Category category : de.serverstats.stats.Category.values()) {
             assertTrue(yaml.isString("category." + category.id()), "Name fehlt: " + category.id());
+            assertNotNull(net.kyori.adventure.text.format.TextColor.fromHexString(
+                    yaml.getString("color." + category.id(), "")), "Farbe fehlt/ungültig: " + category.id());
         }
     }
 }

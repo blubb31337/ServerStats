@@ -20,6 +20,8 @@ import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.JoinConfiguration;
 import net.kyori.adventure.text.event.ClickEvent;
 import net.kyori.adventure.text.event.HoverEvent;
+import net.kyori.adventure.text.format.NamedTextColor;
+import net.kyori.adventure.text.format.TextColor;
 import net.kyori.adventure.text.minimessage.tag.resolver.Placeholder;
 import net.kyori.adventure.text.minimessage.tag.resolver.TagResolver;
 import org.bukkit.Bukkit;
@@ -312,7 +314,7 @@ public final class StatsCommand {
         List<Component> parts = new ArrayList<>();
         for (int i = from; i < to; i++) {
             parts.add(m.get("help.category-chip", link("/stats top " + all[i].id()),
-                    Placeholder.unparsed("id", all[i].id())));
+                    Placeholder.unparsed("id", all[i].id()), accent(all[i])));
         }
         return Component.join(JoinConfiguration.separator(m.get("help.category-separator")), parts);
     }
@@ -387,9 +389,9 @@ public final class StatsCommand {
                 TagResolver name = Placeholder.unparsed("category", m.raw("category." + category.id()));
                 Optional<StatsRepository.RankEntry> first = overview.firsts().get(category);
                 if (first.isEmpty() || first.get().value() <= 0) {
-                    msg(sender, "top.entry-empty", link, name);
+                    msg(sender, "top.entry-empty", link, name, accent(category));
                 } else {
-                    msg(sender, "top.entry", link, name,
+                    msg(sender, "top.entry", link, name, accent(category),
                             Placeholder.unparsed("name", first.get().name()),
                             Placeholder.unparsed("value", formatValue(category, first.get().value())));
                 }
@@ -452,7 +454,7 @@ public final class StatsCommand {
             OwnRank ownRank = data.own();
             Messages m = plugin.messages();
             TagResolver categoryName = Placeholder.unparsed("category", m.raw("category." + category.id()));
-            msg(sender, "top.page-header", categoryName,
+            msg(sender, "top.page-header", categoryName, accent(category),
                     Placeholder.unparsed("page", Integer.toString(page)),
                     Placeholder.unparsed("pages", Integer.toString(pages)));
             if (list.isEmpty()) {
@@ -499,6 +501,12 @@ public final class StatsCommand {
             case DISTANCE -> f.km(value);
             case TIME -> f.playTime(value);
         };
+    }
+
+    /** {@code <accent>}: Farbe der Kategorie aus {@code color.<id>} der messages.yml (ungültig → weiß). */
+    private TagResolver accent(Category category) {
+        TextColor color = TextColor.fromHexString(plugin.messages().raw("color." + category.id()).trim());
+        return Placeholder.styling("accent", color != null ? color : NamedTextColor.WHITE);
     }
 
     private TagResolver link(String command) {

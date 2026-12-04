@@ -64,7 +64,7 @@ Kategorien: `abgebaut`, `platziert`, `strecke` (`travel`), `elytra`, `mobs`, `ki
 - [ ] Tick-Last mit spark messen (`/spark profiler start --thread "Server thread"`, Join mehrerer Spieler,
       `/stats admin sync`): kein Ausreißer über das Tick-Budget (`sync.tick-budget-ms`).
 - [ ] `/stats admin reload` nach Änderung an `messages.yml` → neue Texte aktiv.
-- [ ] Update von 1.0.0: alte `messages.yml` wird als `messages-v1.yml.bak` gesichert und ersetzt (Log-Meldung).
+- [ ] Update von 1.0.0/1.0.1: alte `messages.yml` wird als `messages-v1.yml.bak` bzw. `messages-v2.yml.bak` gesichert und ersetzt (Log-Meldung).
 
 ## Bekannte Einschränkungen
 
