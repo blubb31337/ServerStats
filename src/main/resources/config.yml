@@ -1,0 +1,59 @@
+# ServerStats – Konfiguration
+# Nicht ändern:
+config-version: 1
+
+# Änderungen in diesem Abschnitt werden erst nach einem Server-Neustart wirksam.
+database:
+  # SQLITE (Standard, keine Einrichtung nötig), MYSQL (>= 8.0.19) oder MARIADB
+  type: SQLITE
+  sqlite:
+    # relativ zu plugins/ServerStats/
+    file: stats.db
+  host: localhost
+  port: 3306
+  database: serverstats
+  user: serverstats
+  password: ""
+  # zusätzliche JDBC-Parameter, z. B. "useSSL=false&serverTimezone=UTC"
+  properties: ""
+  # mindestens 3 (1 Schreib-, 2 Lese-Threads)
+  pool-size: 4
+  table-prefix: ss_
+
+sync:
+  # periodischer Abgleich der Online-Spieler
+  interval-minutes: 5
+  # Verzögerung nach dem Join bis zum vollständigen Abgleich
+  join-delay-ticks: 20
+  # maximale Rechenzeit pro Tick für das Auslesen der Statistiken
+  tick-budget-ms: 2
+  # maximale Wartezeit beim Serverstopp, bis alle Daten geschrieben sind
+  shutdown-timeout-seconds: 15
+
+import:
+  # leer = automatisch (<welt>/players/stats bzw. altes <welt>/stats)
+  stats-folder: ""
+  batch-size: 100
+  # Rechenzeit pro Tick für die Namensauflösung
+  name-budget-ms: 3
+
+announce:
+  enabled: true
+  join-delay-seconds: 10
+  interval-minutes: 30
+
+rankings:
+  cache-seconds: 60
+  # Namen oder UUIDs, die nicht in Ranglisten erscheinen
+  excluded-players: []
+
+placed:
+  # Items, die nicht als "platziert" zählen, z. B. [carrot, potato, sweet_berries]
+  exclude-items: []
+
+display:
+  # TRANSLATED = Blocknamen in der Client-Sprache, KEY = technischer Name (stone)
+  block-names: TRANSLATED
+  cooldown-seconds: 3
+
+debug: false

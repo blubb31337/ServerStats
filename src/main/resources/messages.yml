@@ -1,0 +1,94 @@
+# ServerStats – Texte (MiniMessage: https://docs.papermc.io/adventure/minimessage/format/)
+# Platzhalter stehen in <spitzen Klammern>, z. B. <name>, <mined>.
+
+command:
+  description: "Spielerstatistiken und Ranglisten"
+
+common:
+  none: "<dark_gray>–</dark_gray>"
+  click-hint: "<gray>Klicken zum Öffnen"
+
+unit:
+  days: "T"
+  hours: "Std"
+  minutes: "Min"
+  km: "km"
+  million: "Mio"
+  billion: "Mrd"
+
+category:
+  abgebaut: "Blöcke abgebaut"
+  platziert: "Blöcke platziert"
+  strecke: "Strecke"
+  elytra: "Elytra-Strecke"
+  mobs: "Mobs getötet"
+  kills: "Spieler-Kills"
+  tode: "Tode"
+  spielzeit: "Spielzeit"
+
+announce:
+  line: "<gray>▪ Abgebaut <white><mined></white> · Platziert <white><placed></white> (meist <aqua><block></aqua>) · Strecke <white><distance></white>"
+  line-no-top: "<gray>▪ Abgebaut <white><mined></white> · Platziert <white><placed></white> · Strecke <white><distance></white>"
+  toggled-on: "<gray>Statistik-Ansage im Chat ist jetzt <green>an</green>."
+  toggled-off: "<gray>Statistik-Ansage im Chat ist jetzt <red>aus</red>."
+
+overview:
+  header: "<dark_gray>━━ <gray>Statistik von <aqua><name></aqua> <dark_gray>━━"
+  blocks: "<gray>Blöcke: abgebaut <white><mined></white> · platziert <white><placed></white>"
+  top-blocks: "<gray>Meist abgebaut: <aqua><top_mined></aqua> · meist platziert: <aqua><top_placed></aqua>"
+  distance: "<hover:show_text:'<gray>Zu Fuß: <white><walk></white><newline><gray>Wasser: <white><swim></white><newline><gray>Elytra: <white><elytra></white><newline><gray>Boot: <white><boat></white><newline><gray>Reittier: <white><mount></white><newline><gray>Sonstige: <white><other></white>'><gray>Strecke: <white><distance></white> <dark_gray>(davon Elytra <white><elytra></white>)</dark_gray> <dark_gray>[?]</dark_gray></hover>"
+  kills: "<gray>Mobs: <white><mobs></white> <dark_gray>(davon Tiere <white><animals></white>)</dark_gray> · Spieler-Kills: <white><kills></white> · Tode: <white><deaths></white>"
+  playtime: "<gray>Spielzeit: <white><playtime></white>"
+
+blocks:
+  header-mined: "<dark_gray>━━ <gray>Deine Top 10 – abgebaut <dark_gray>━━"
+  header-placed: "<dark_gray>━━ <gray>Deine Top 10 – platziert <dark_gray>━━"
+  entry: "<gray><rank>. <aqua><block></aqua> <dark_gray>–</dark_gray> <white><count></white>"
+  empty: "<gray>Noch keine Blöcke."
+
+top:
+  header: "<dark_gray>━━ <gray>Ranglisten <dark_gray>(Kategorie anklicken) ━━"
+  entry: "<link><gray>» <white><category></white>: <aqua><name></aqua> <dark_gray>–</dark_gray> <white><value></white></link>"
+  entry-empty: "<link><gray>» <white><category></white>: <dark_gray>noch niemand</dark_gray></link>"
+  totals: "<gray>Alle zusammen (<white><players></white> Spieler): <white><mined></white> Blöcke abgebaut · <white><placed></white> platziert · <white><distance></white> · <white><mobs></white> Mobs · <white><playtime></white> Spielzeit"
+  page-header: "<dark_gray>━━ <gray>Top <white><category></white> <dark_gray>· Seite <page>/<pages> ━━"
+  page-entry: "<gray><rank>. <aqua><name></aqua> <dark_gray>–</dark_gray> <white><value></white>"
+  page-empty: "<gray>Noch keine Einträge."
+  nav: "<prev> <dark_gray>|</dark_gray> <next>"
+  nav-prev: "<link><aqua>« zurück</aqua></link>"
+  nav-prev-disabled: "<dark_gray>« zurück"
+  nav-next: "<link><aqua>weiter »</aqua></link>"
+  nav-next-disabled: "<dark_gray>weiter »"
+  own-rank: "<gray>Dein Platz: <white><rank></white> <dark_gray>(<value>)"
+  own-hidden: "<gray>Du bist aus den Ranglisten ausgeblendet."
+  own-none: "<gray>Für dich liegen noch keine Daten vor."
+  unknown-category: "<red>Unbekannte Kategorie <white><input></white>. Verfügbar: <gray><categories>"
+
+self:
+  no-data: "<gray>Für dich liegen noch keine Daten vor – bitte kurz warten."
+
+others:
+  unknown: "<red>Spieler <white><name></white> ist unbekannt."
+  not-imported: "<gray>Für <white><name></white> liegen noch keine Daten vor (noch nicht importiert)."
+
+error:
+  players-only: "<red>Dieser Befehl ist nur für Spieler."
+  no-permission: "<red>Dazu fehlt dir die Berechtigung."
+  database: "<red>Statistiken sind gerade nicht verfügbar. Bitte später erneut versuchen."
+  cooldown: "<gray>Bitte warte noch <white><seconds></white> s."
+
+admin:
+  sync: "<gray>Gleiche <white><count></white> Online-Spieler ab."
+  reload-done: "<green>config.yml und messages.yml neu geladen."
+  reload-database: "<yellow>Änderungen im Abschnitt 'database' werden erst nach einem Neustart wirksam."
+  reload-locked: "<red>Während eines Imports ist kein Reload möglich."
+  reload-failed: "<red>Reload fehlgeschlagen: <white><error></white>"
+
+import:
+  already-running: "<red>Es läuft bereits ein Import."
+  no-folder: "<red>Kein Stats-Ordner gefunden. Bitte <white>import.stats-folder</white> in der config.yml setzen."
+  folder-missing: "<red>Stats-Ordner <white><folder></white> existiert nicht."
+  started: "<gray>Import gestartet: <white><total></white> Dateien aus <white><folder></white> <dark_gray>(<skipped> übersprungen)"
+  progress: "<gray>Import: <white><percent> %</white> <dark_gray>(<done>/<total>)"
+  summary: "<green>Import fertig: <white><imported></white> importiert · <white><skipped></white> übersprungen · <white><legacy></white> Altformat · <white><errors></white> Fehler · <white><duration></white> s"
+  failed: "<red>Import abgebrochen: <white><error></white>"

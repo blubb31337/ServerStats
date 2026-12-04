@@ -1,0 +1,46 @@
+name: ServerStats
+version: '${version}'
+main: de.serverstats.ServerStatsPlugin
+api-version: '26.3'
+description: Spielerstatistiken aus den Vanilla-Statistiken mit Ranglisten.
+load: POSTWORLD
+libraries:
+  - com.zaxxer:HikariCP:${hikariVersion}
+  - org.xerial:sqlite-jdbc:${sqliteVersion}
+  - org.mariadb.jdbc:mariadb-java-client:${mariadbVersion}
+  - com.mysql:mysql-connector-j:${mysqlVersion}
+
+permissions:
+  serverstats.use:
+    description: Eigene Statistiken, Blöcke und Chat-Ansage
+    default: true
+  serverstats.top:
+    description: Ranglisten ansehen
+    default: true
+  serverstats.others:
+    description: Statistiken anderer Spieler ansehen (auch offline)
+    default: op
+  serverstats.admin.import:
+    description: Einmaliger Import aller Stats-Dateien
+    default: op
+  serverstats.admin.sync:
+    description: Sofortiger Abgleich aller Online-Spieler
+    default: op
+  serverstats.admin.reload:
+    description: config.yml und messages.yml neu laden
+    default: op
+  serverstats.bypass.cooldown:
+    description: Kein Cooldown auf /stats
+    default: op
+  serverstats.hidden:
+    description: Spieler erscheint nicht in Ranglisten
+    default: false
+  serverstats.admin:
+    description: Alle Admin-Rechte
+    default: op
+    children:
+      serverstats.admin.import: true
+      serverstats.admin.sync: true
+      serverstats.admin.reload: true
+      serverstats.others: true
+      serverstats.bypass.cooldown: true
