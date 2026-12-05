@@ -190,10 +190,10 @@ public final class StatsCommand {
         var f = m.format();
         msg(sender, "overview.header", Placeholder.unparsed("name", row.name()));
         msg(sender, "overview.mined",
-                Placeholder.unparsed("mined", f.count(t.blocksMined())),
+                Placeholder.unparsed("mined", f.blocks(t.blocksMined())),
                 Placeholder.component("top_mined", m.blockName(t.topMinedKey(), mode)));
         msg(sender, "overview.placed",
-                Placeholder.unparsed("placed", f.count(t.blocksPlaced())),
+                Placeholder.unparsed("placed", f.blocks(t.blocksPlaced())),
                 Placeholder.component("top_placed", m.blockName(t.topPlacedKey(), mode)));
         msg(sender, "overview.distance",
                 Placeholder.unparsed("distance", f.km(t.distanceCm())),
@@ -360,7 +360,7 @@ public final class StatsCommand {
                 msg(sender, "blocks.entry",
                         Placeholder.component("rank", rank(rank++)),
                         Placeholder.component("block", m.blockName(entry.key(), plugin.config().blockNames())),
-                        Placeholder.unparsed("count", m.format().count(entry.count())));
+                        Placeholder.unparsed("count", m.format().blocks(entry.count())));
             }
             msg(sender, placed ? "blocks.footer-placed" : "blocks.footer-mined");
         });
@@ -400,8 +400,8 @@ public final class StatsCommand {
             var f = m.format();
             msg(sender, "top.totals",
                     Placeholder.unparsed("players", f.count(totals.players())),
-                    Placeholder.unparsed("mined", f.compact(totals.blocksMined())),
-                    Placeholder.unparsed("placed", f.compact(totals.blocksPlaced())),
+                    Placeholder.unparsed("mined", f.compactBlocks(totals.blocksMined())),
+                    Placeholder.unparsed("placed", f.compactBlocks(totals.blocksPlaced())),
                     Placeholder.unparsed("distance", f.km(totals.distanceCm())),
                     Placeholder.unparsed("mobs", f.compact(totals.mobKills())),
                     Placeholder.unparsed("playtime", f.playTime(totals.playTimeTicks())));
@@ -497,7 +497,7 @@ public final class StatsCommand {
     private String formatValue(Category category, long value) {
         var f = plugin.messages().format();
         return switch (category.kind()) {
-            case COUNT -> f.count(value);
+            case COUNT -> category == Category.MINED || category == Category.PLACED ? f.blocks(value) : f.count(value);
             case DISTANCE -> f.km(value);
             case TIME -> f.playTime(value);
         };

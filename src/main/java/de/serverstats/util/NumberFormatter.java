@@ -12,7 +12,8 @@ import java.util.Locale;
  */
 public final class NumberFormatter {
 
-    public record Units(String days, String hours, String minutes, String km, String million, String billion) {
+    public record Units(String days, String hours, String minutes, String km, String million, String billion,
+                        String block, String blocks) {
     }
 
     private static final long CM_PER_KM = 100_000L;
@@ -27,6 +28,20 @@ public final class NumberFormatter {
     /** 123456 → "123.456" */
     public String count(long value) {
         return NumberFormat.getIntegerInstance(Locale.GERMANY).format(value);
+    }
+
+    /** 1 → "1 Block", 123456 → "123.456 Blöcke" */
+    public String blocks(long value) {
+        return count(value) + " " + blockUnit(value);
+    }
+
+    /** Wie {@link #compact}, mit Einheit: 4200000 → "4,2 Mio Blöcke" */
+    public String compactBlocks(long value) {
+        return compact(value) + " " + blockUnit(value);
+    }
+
+    private String blockUnit(long value) {
+        return value == 1 ? units.block() : units.blocks();
     }
 
     /** Zentimeter → "1.234,5 km" */

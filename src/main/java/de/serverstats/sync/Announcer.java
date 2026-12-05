@@ -97,8 +97,8 @@ public final class Announcer {
         lastShown.put(player.getUniqueId(), now);
 
         Messages messages = plugin.messages();
-        var mined = Placeholder.unparsed("mined", messages.format().count(t.blocksMined()));
-        var placed = Placeholder.unparsed("placed", messages.format().count(t.blocksPlaced()));
+        var mined = Placeholder.unparsed("mined", messages.format().blocks(t.blocksMined()));
+        var placed = Placeholder.unparsed("placed", messages.format().blocks(t.blocksPlaced()));
         var distance = Placeholder.unparsed("distance", messages.format().km(t.distanceCm()));
         if (t.topPlacedKey() == null) {
             messages.send(player, "announce.line-no-top", mined, placed, distance);

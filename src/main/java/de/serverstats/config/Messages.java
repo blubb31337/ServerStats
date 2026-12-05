@@ -22,7 +22,8 @@ public final class Messages {
         this.texts = Map.copyOf(texts);
         this.formatter = new NumberFormatter(new NumberFormatter.Units(
                 raw("unit.days"), raw("unit.hours"), raw("unit.minutes"),
-                raw("unit.km"), raw("unit.million"), raw("unit.billion")));
+                raw("unit.km"), raw("unit.million"), raw("unit.billion"),
+                raw("unit.block"), raw("unit.blocks")));
     }
 
     /** Lädt alle Texte; fehlende Schlüssel kommen aus der Standarddatei im Jar. */

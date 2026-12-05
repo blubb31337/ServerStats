@@ -7,7 +7,16 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 class NumberFormatterTest {
 
     private final NumberFormatter f = new NumberFormatter(
-            new NumberFormatter.Units("T", "Std", "Min", "km", "Mio", "Mrd"));
+            new NumberFormatter.Units("T", "Std", "Min", "km", "Mio", "Mrd", "Block", "Blöcke"));
+
+    @Test
+    void blocksWithUnit() {
+        assertEquals("0 Blöcke", f.blocks(0));
+        assertEquals("1 Block", f.blocks(1));
+        assertEquals("123.456 Blöcke", f.blocks(123_456));
+        assertEquals("999.999 Blöcke", f.compactBlocks(999_999));
+        assertEquals("4,2 Mio Blöcke", f.compactBlocks(4_200_000));
+    }
 
     @Test
     void countUsesGermanGrouping() {

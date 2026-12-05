@@ -38,6 +38,9 @@ unit:
   km: "km"
   million: "Mio"
   billion: "Mrd"
+  # hinter abgebauten/platzierten Blöcken (Übersicht, Chat-Zeile, Blöcke, Ranglisten, Server gesamt)
+  block: "Block"
+  blocks: "Blöcke"
 
 category:
   abgebaut: "Abgebaut"
